@@ -247,6 +247,14 @@ live version in the default language and changes nothing.
     button opens the content element the fact belongs to. How facts are made
     is described in :ref:`editors-facts`.
 
+:guilabel:`Revisions` (with the signing extension)
+    Every new signed record of the selected page, newest first: when it was
+    signed, language, content hash, level, whether an HTML page or its
+    Markdown version was requested, and what changed against the revision
+    before (text, record fields such as ``image`` or ``dateModified``, key).
+    Click a time to see the signed record and the changes in the text. Only
+    what the live site delivered is listed; previews are not.
+
 ..  _editors-checklist:
 
 Checklist before publishing

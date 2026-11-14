@@ -251,6 +251,10 @@ Tables
     *   -   ``tx_provenancesigning_record``
         -   provenance_signing
         -   Latest signed record per page and language
+    *   -   ``tx_provenancesigning_revision``
+        -   provenance_signing
+        -   Every new signed record per page and language, with canonical
+            text and request origin (internal revision log)
     *   -   ``tx_provenancefacts_fact``
         -   provenance_facts
         -   Facts of content elements
