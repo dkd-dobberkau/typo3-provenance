@@ -22,7 +22,9 @@ final class MiddlewareOrderTest extends FunctionalTestCase
     #[Test]
     public function wellKnownRunsBeforeAuthenticationAndPreview(): void
     {
-        $position = array_flip(array_keys($this->get(MiddlewareStackResolver::class)->resolve('frontend')->getArrayCopy()));
+        $stack = $this->get(MiddlewareStackResolver::class)->resolve('frontend');
+        // TYPO3 13 returns an array, TYPO3 14 an ArrayObject.
+        $position = array_flip(array_keys($stack instanceof \ArrayObject ? $stack->getArrayCopy() : $stack));
         $router = $position['cms-provenance/well-known'];
         // Orientation-independent: "runs before X" means X lies on the same side as the page resolver.
         $direction = $position['typo3/cms-frontend/page-resolver'] <=> $router;
