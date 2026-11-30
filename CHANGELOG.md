@@ -78,3 +78,11 @@ and this project adheres to [Semantic Versioning](https://semver.org/).
 
 - The access date of sources was one day early on servers east of UTC: date
   fields hold midnight in the server time zone and were formatted in UTC.
+
+### Security
+
+- The well-known router (`/.well-known/content-provenance`) now runs
+  explicitly before backend and frontend authentication and the preview
+  simulator. It ran after both authentication middlewares; today's handlers
+  ignore user context, but a handler that read the context or the simulated
+  date could otherwise have cached a preview for everyone.
